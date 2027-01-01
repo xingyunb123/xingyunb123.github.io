@@ -7,174 +7,124 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   :root{
-    --gold:#ffd700;
-    --red:#e63946;
-    --pink:#ff4d94;
-    --purple:#8e44ad;
-    --green:#00b894;
-    --bg:#0a0a12;
-    --card:rgba(255,255,255,.06);
-    --line:rgba(255,255,255,.12);
-    --text:#f2f3f7;
-    --muted:#a9adc4;
+    --gold:#ffd700;--red:#e63946;--pink:#ff4d94;--purple:#8e44ad;--green:#00b894;
+    --bg:#0a0a12;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);
+    --text:#f2f3f7;--muted:#a9adc4;
   }
   html{scroll-behavior:smooth}
-  body{
-    font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
-    color:var(--text);
-    background:
-      radial-gradient(1200px 600px at 50% -10%,rgba(230,57,70,.25),transparent 60%),
-      radial-gradient(900px 500px at 90% 10%,rgba(142,68,173,.22),transparent 60%),
-      linear-gradient(180deg,#0b0b14,#0a0a12 40%,#0d0b18);
-    min-height:100vh;
-    overflow-x:hidden;
-  }
+  body{font-family:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--text);background:radial-gradient(1200px 600px at 50% -10%,rgba(230,57,70,.25),transparent 60%),radial-gradient(900px 500px at 90% 10%,rgba(142,68,173,.22),transparent 60%),linear-gradient(180deg,#0b0b14,#0a0a12 40%,#0d0b18);min-height:100vh;overflow-x:hidden}
   canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-  .lantern{position:fixed;width:14px;height:24px;background:var(--red);border-radius:10px 10px 2px 2px;
-    opacity:.85;z-index:2;box-shadow:0 0 14px rgba(230,57,70,.8);animation:swing 4s ease-in-out infinite}
+  .lantern{position:fixed;width:14px;height:24px;background:var(--red);border-radius:10px 10px 2px 2px;opacity:.85;z-index:2;box-shadow:0 0 14px rgba(230,57,70,.8);animation:swing 4s ease-in-out infinite}
   .lantern::after{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:4px;height:9px;background:#fff}
-  .lantern:nth-child(1){left:8%;top:14%}
-  .lantern:nth-child(2){left:24%;top:9%}
-  .lantern:nth-child(3){left:46%;top:15%}
-  .lantern:nth-child(4){left:70%;top:10%}
-  .lantern:nth-child(5){left:88%;top:16%}
-  .lantern:nth-child(6){left:56%;top:7%}
+  .lantern:nth-child(1){left:8%;top:14%}.lantern:nth-child(2){left:24%;top:9%}.lantern:nth-child(3){left:46%;top:15%}
+  .lantern:nth-child(4){left:70%;top:10%}.lantern:nth-child(5){left:88%;top:16%}.lantern:nth-child(6){left:56%;top:7%}
   @keyframes swing{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
 
-  /* ---------- 顶部导航 ---------- */
   .nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
     gap:14px;padding:12px 22px;background:rgba(8,8,16,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .brand{display:flex;align-items:baseline;gap:10px}
-  .brand .yr{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--gold);
-    text-shadow:0 0 18px rgba(255,215,0,.45)}
-  .brand .who{font-size:12px;color:var(--muted)}
-  .brand .who b{color:var(--pink)}
+  .brand .yr{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--gold);text-shadow:0 0 18px rgba(255,215,0,.45)}
+  .brand .who{font-size:12px;color:var(--muted)}.brand .who b{color:var(--pink)}
   nav{display:flex;gap:6px;flex-wrap:wrap}
   nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 12px;border-radius:20px;border:1px solid transparent}
   nav a:hover{color:#fff;background:rgba(255,255,255,.08);border-color:var(--line)}
   .nav-actions{display:flex;gap:8px}
-  .btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);
-    padding:10px 16px;border-radius:30px;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
-  .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
-  .btn:active{transform:scale(.97)}
+  .btn{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:10px 16px;border-radius:30px;font-size:14px;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+  .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}.btn:active{transform:scale(.97)}
   .btn.primary{background:linear-gradient(135deg,#ff4d94,#e63946);border:none;box-shadow:0 6px 22px rgba(230,57,70,.4);font-weight:700}
   .btn.gold{background:linear-gradient(135deg,#ffd700,#f39c12);border:none;color:#3a2a00;font-weight:800;box-shadow:0 6px 22px rgba(243,156,18,.35)}
   .btn.ghost{background:transparent}
 
-  /* ---------- 主要区 ---------- */
   main{position:relative;z-index:5;max-width:1120px;margin:0 auto;padding:110px 20px 80px}
   section{margin-bottom:70px;scroll-margin-top:80px}
   .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
-  .section-head .num{font-size:13px;font-weight:800;color:#3a2a00;background:linear-gradient(135deg,#ffd700,#f39c12);
-    padding:4px 12px;border-radius:20px}
-  .section-head h2{font-size:28px;letter-spacing:1px}
-  .section-head p{color:var(--muted);font-size:14px}
+  .section-head .num{font-size:13px;font-weight:800;color:#3a2a00;background:linear-gradient(135deg,#ffd700,#f39c12);padding:4px 12px;border-radius:20px}
+  .section-head h2{font-size:28px;letter-spacing:1px}.section-head p{color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:26px}
+  .card h3{font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:#fff}
+  .card h3 .ic{font-size:22px}.card p.desc{color:var(--muted);font-size:13.5px;line-height:1.7;margin-bottom:18px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .big{text-align:center}
+  #blessingText{font-size:20px;line-height:1.7;font-weight:700;min-height:64px;display:flex;align-items:center;justify-content:center;color:#fff;margin:14px 0 20px;padding:0 10px}
+  #blessingText::before{content:"“";color:var(--gold);font-size:40px;line-height:0;vertical-align:-6px;margin-right:4px}
+  #blessingText::after{content:"”";color:var(--gold);font-size:40px;line-height:0;vertical-align:-6px;margin-left:4px}
 
-  /* ---------- 英雄区：2027 焦点 ---------- */
   .hero{text-align:center;padding:30px 0 20px}
-  .hero .kicker{display:inline-block;font-size:13px;letter-spacing:4px;color:#ffd700;
-    border:1px solid rgba(255,215,0,.4);padding:6px 18px;border-radius:30px;background:rgba(255,215,0,.08)}
-  .hero h1{font-size:clamp(80px,18vw,190px);line-height:1;margin:18px 0 6px;
-    background:linear-gradient(180deg,#ffffff 20%,#ffd700 55%,#ff4d94 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 12px 40px rgba(255,215,0,.25))}
-  .hero .hero-sub{color:var(--muted);font-size:16px}
-  .hero .hero-sub b{color:#fff}
+  .hero .kicker{display:inline-block;font-size:13px;letter-spacing:4px;color:#ffd700;border:1px solid rgba(255,215,0,.4);padding:6px 18px;border-radius:30px;background:rgba(255,215,0,.08)}
+  .hero h1{font-size:clamp(80px,18vw,190px);line-height:1;margin:18px 0 6px;background:linear-gradient(180deg,#ffffff 20%,#ffd700 55%,#ff4d94 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 12px 40px rgba(255,215,0,.25))}
+  .hero .hero-sub{color:var(--muted);font-size:16px}.hero .hero-sub b{color:#fff}
   .year-clock{display:flex;justify-content:center;gap:14px;margin:26px 0 12px;flex-wrap:wrap}
   .clock-part{min-width:92px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 10px}
   .clock-part b{display:block;font-size:34px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}
   .clock-part small{font-size:13px;color:var(--muted)}
   .hero-note{color:#8f94ab;font-size:13px}
   .hero-actions{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
-  .hero-marquee{margin:34px auto 0;max-width:900px;overflow:hidden;white-space:nowrap;
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;color:#8f94ab;font-size:14px}
+  .hero-marquee{margin:34px auto 0;max-width:900px;overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;color:#8f94ab;font-size:14px}
   .hero-marquee span{display:inline-block;padding-left:100%;animation:marquee 22s linear infinite}
   @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
 
-  /* ---------- 通用卡片 ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:26px}
-  .card h3{font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:#fff}
-  .card h3 .ic{font-size:22px}
-  .card p.desc{color:var(--muted);font-size:13.5px;line-height:1.7;margin-bottom:18px}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  .big{text-align:center}
-  #blessingText{font-size:20px;line-height:1.7;font-weight:700;min-height:64px;display:flex;align-items:center;justify-content:center;
-    color:#fff;margin:14px 0 20px;padding:0 10px}
-  #blessingText::before{content:"“";color:var(--gold);font-size:40px;line-height:0;vertical-align:-6px;margin-right:4px}
-  #blessingText::after{content:"”";color:var(--gold);font-size:40px;line-height:0;vertical-align:-6px;margin-left:4px}
-
-  /* ---------- 转盘 ---------- */
-  .wheel-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
-  #wheel{width:260px;height:260px;border-radius:50%;position:relative;
+  /* ---------- 转盘（指针在顶部） ---------- */
+  .wheel-wrap{display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap}
+  #wheel{width:280px;height:280px;border-radius:50%;position:relative;
     background:conic-gradient(from -30deg,#ff4d94 0deg 60deg,#e63946 60deg 120deg,#ffd700 120deg 180deg,
       #8e44ad 180deg 240deg,#00b894 240deg 300deg,#f39c12 300deg 360deg);
-    border:8px solid #1b1b28;box-shadow:0 0 50px rgba(255,215,0,.35),0 0 0 10px rgba(255,215,0,.1);
+    border:10px solid #1b1b28;box-shadow:0 0 60px rgba(255,215,0,.35),0 0 0 12px rgba(255,215,0,.1);
     transition:transform 0s cubic-bezier(.15,.6,.25,1)}
-  #wheel.spinning{transition:transform 4.2s cubic-bezier(.12,.55,.25,1)}
-  #wheel::after{content:"";position:absolute;top:50%;left:50%;width:30px;height:30px;transform:translate(-50%,-50%);
+  #wheel.spinning{transition:transform 4.4s cubic-bezier(.12,.55,.25,1)}
+  #wheel::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;transform:translate(-50%,-50%);
     background:radial-gradient(circle at 35% 30%,#fff6c2,#ffd700,#b8860b);border-radius:50%;z-index:5;
     box-shadow:0 2px 10px rgba(0,0,0,.55);pointer-events:none}
-  #wheel::before{content:"";position:absolute;top:-2px;left:50%;width:20px;height:22px;transform:translateX(-50%);
-    background:var(--gold);clip-path:polygon(0 100%,50% 0,100% 100%);z-index:6}
-  .wheel-label{position:absolute;top:50%;left:50%;width:170px;margin-left:-85px;text-align:center;
-    font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.9);pointer-events:none;
-    white-space:nowrap}
+  .pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:0;height:0;
+    border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid var(--gold);
+    z-index:6;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+  .wheel-labels{position:absolute;inset:0;pointer-events:none}
+  .wheel-label{position:absolute;top:50%;left:50%;width:180px;margin-left:-90px;text-align:center;
+    font-size:16px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.9);pointer-events:none;white-space:nowrap}
   #prizeResult{min-height:26px;font-size:18px;font-weight:800;color:var(--gold);text-align:center}
   .hint{font-size:12px;color:var(--muted);text-align:center}
 
   /* ---------- 许愿墙 ---------- */
   .wish-list{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;padding-right:6px}
-  .wish-item{background:rgba(255,255,255,.05);border-left:3px solid var(--gold);padding:10px 14px;border-radius:12px;
-    font-size:14px;line-height:1.6;animation:slotIn .35s ease}
+  .wish-item{background:rgba(255,255,255,.05);border-left:3px solid var(--gold);padding:10px 14px;border-radius:12px;font-size:14px;line-height:1.6;animation:slotIn .35s ease}
   @keyframes slotIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .wish-item time{display:block;font-size:11px;color:#8f94ab;margin-top:4px}
 
   /* ---------- 聊天室 ---------- */
   .chat-shell{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:22px}
   .chat-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-  .chat-name{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}
-  .chat-name input{width:170px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);
-    background:rgba(0,0,0,.35);color:#fff;font-size:13px;outline:none}
-  .chat-name input:focus{border-color:var(--gold)}
-  .chat-log{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;
-    background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:18px;margin-bottom:14px}
-  .msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.6;
-    background:rgba(255,255,255,.08);animation:slotIn .25s ease;word-break:break-word}
+  .chat-id{font-size:13px;color:var(--muted)}.chat-id b{color:var(--gold)}
+  .chat-status{font-size:12px;color:var(--green)}
+  .chat-status.off{color:var(--red)}
+  .chat-log{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;background:rgba(0,0,0,.32);border:1px solid var(--line);border-radius:18px;margin-bottom:14px}
+  .msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.6;background:rgba(255,255,255,.08);animation:slotIn .25s ease;word-break:break-word}
   .msg.me{align-self:flex-end;background:linear-gradient(135deg,#ff4d94,#e63946);color:#fff}
   .msg .who{font-size:11px;opacity:.85;margin-bottom:4px;display:block}
   .msg.sys{align-self:center;background:rgba(255,215,0,.12);color:#ffd700;font-size:12.5px;border:1px solid rgba(255,215,0,.3)}
   .chat-form{display:flex;gap:10px;flex-wrap:wrap}
-  .chat-form input{flex:1;min-width:180px;padding:12px 16px;border-radius:30px;border:1px solid var(--line);
-    background:rgba(0,0,0,.35);color:#fff;font-size:14px;outline:none}
+  .chat-form input{flex:1;min-width:180px;padding:12px 16px;border-radius:30px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:14px;outline:none}
   .chat-form input:focus{border-color:var(--gold)}
-  .admin-panel{margin-top:14px;padding:14px;border:1px solid rgba(255,215,0,.4);border-radius:18px;
-    background:rgba(255,215,0,.07);display:none}
+  .admin-panel{margin-top:14px;padding:14px;border:1px solid rgba(255,215,0,.4);border-radius:18px;background:rgba(255,215,0,.07);display:none}
   .admin-panel.show{display:block}
   .admin-panel p{font-size:13px;color:#ffd700;margin-bottom:10px}
-  .admin-panel .row .btn.gold{margin-right:8px}
+  .admin-panel .row{display:flex;gap:8px;flex-wrap:wrap}
   .empty{color:#7d8194;font-size:13px;text-align:center;padding:30px 0}
 
-  /* ---------- 管理员区 ---------- */
-  .admin-box{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);
-    border:1px solid var(--line);border-radius:22px;padding:20px}
-  .admin-box .ic{font-size:30px}
-  .admin-box .txt{flex:1;min-width:220px}
-  .admin-box .txt h3{font-size:18px}
-  .admin-box .txt p{color:var(--muted);font-size:13px;margin-top:4px}
+  /* ---------- 隐藏管理员入口（小角落） ---------- */
+  .secret-admin{position:fixed;bottom:8px;right:8px;width:14px;height:14px;background:transparent;border:none;
+    cursor:pointer;z-index:40;opacity:.15;font-size:10px;color:#7d8194}
+  .secret-admin:hover{opacity:.8}
 
   footer{text-align:center;padding:34px 20px 50px;color:#7d8194;font-size:12.5px;position:relative;z-index:5}
-  footer b{color:var(--gold)}
-  .glow{color:var(--gold);font-weight:800}
+  footer b{color:var(--gold)}.glow{color:var(--gold);font-weight:800}
 
   @media(max-width:640px){
-    .nav{flex-wrap:wrap;gap:8px}
-    nav{display:none}
+    .nav{flex-wrap:wrap;gap:8px}nav{display:none}
     .hero h1{font-size:120px}
-    .clock-part{min-width:74px;padding:12px 8px}
-    .clock-part b{font-size:26px}
-    #wheel{width:210px;height:210px}
-    .wheel-label{width:140px;margin-left:-70px;font-size:12px}
+    .clock-part{min-width:74px;padding:12px 8px}.clock-part b{font-size:26px}
+    #wheel{width:220px;height:220px}
+    .wheel-label{font-size:12px}
     .chat-log{height:280px}
   }
 </style>
@@ -187,16 +137,9 @@
 <audio id="bgMusic" src="everywhere-we-go.mp3" loop preload="auto"></audio>
 
 <header class="nav">
-  <div class="brand">
-    <span class="yr">2027</span>
-    <span class="who">made by <b>xingyu</b></span>
-  </div>
+  <div class="brand"><span class="yr">2027</span><span class="who">made by <b>xingyu</b></span></div>
   <nav>
-    <a href="#blessing">祝福</a>
-    <a href="#wheel">转盘</a>
-    <a href="#wishes">许愿</a>
-    <a href="#chat">聊天室</a>
-    <a href="#admin">管理员</a>
+    <a href="#blessing">祝福</a><a href="#wheel">转盘</a><a href="#wishes">许愿</a><a href="#chat">聊天室</a>
   </nav>
   <div class="nav-actions">
     <button class="btn gold" id="musicBtn">🎵 音乐</button>
@@ -205,12 +148,10 @@
 </header>
 
 <main>
-  <!-- ================= 英雄：2027 本命 ================= -->
   <section class="hero" id="top">
     <p class="kicker">xingyu 制作 · 2027 专属</p>
     <h1>2027</h1>
     <p class="hero-sub"><b>2027 年</b> 已经开始。下面显示的是 <b>2027 这一年已经过去的时间</b>（自 2027-01-01 00:00 起算）。</p>
-
     <div class="year-clock">
       <div class="clock-part"><b id="elapsedDays">000</b><small>2027 天数（已过）</small></div>
       <div class="clock-part"><b id="elapsedHours">00</b><small>小时</small></div>
@@ -218,23 +159,16 @@
       <div class="clock-part"><b id="elapsedSecs">00</b><small>秒</small></div>
     </div>
     <p class="hero-note" id="heroNote">当前时间：—</p>
-
     <div class="hero-actions">
       <button class="btn primary" id="scrollBlessing">✨ 领取 2027 祝福</button>
       <button class="btn gold" id="musicBtn2">🎵 播放背景音乐</button>
       <button class="btn ghost" id="rainBtn">🧧 红包雨</button>
     </div>
-
     <div class="hero-marquee"><span>2027 · xingyu 制作 · 2027 · 新年快乐 · 2027 · 万事如意 · 2027 · 财源广进 · </span></div>
   </section>
 
-  <!-- ================= 01 祝福（主功能） ================= -->
   <section id="blessing">
-    <div class="section-head">
-      <span class="num">01</span>
-      <h2>新年祝福</h2>
-      <p>主功能 · 一键生成 2027 专属祝福</p>
-    </div>
+    <div class="section-head"><span class="num">01</span><h2>新年祝福</h2><p>主功能 · 一键生成 2027 专属祝福</p></div>
     <div class="card big">
       <div id="blessingText">点击下方按钮，领取属于你的 2027 祝福</div>
       <div class="row" style="justify-content:center">
@@ -244,37 +178,34 @@
     </div>
   </section>
 
-  <!-- ================= 02 转盘 ================= -->
   <section id="wheel">
-    <div class="section-head">
-      <span class="num">02</span>
-      <h2>幸运转盘</h2>
-      <p>指针固定在顶部，转到时自动判定</p>
-    </div>
+    <div class="section-head"><span class="num">02</span><h2>幸运转盘</h2><p>左侧按钮点击转动 · 指针在顶部 · 转到时自动判定</p></div>
     <div class="card">
       <div class="wheel-wrap">
-        <div id="wheel">
-          <div class="wheel-label" style="transform:rotate(30deg) translateY(-100px) rotate(-30deg)">🧧 大红包</div>
-          <div class="wheel-label" style="transform:rotate(90deg) translateY(-100px) rotate(-90deg)">🍀 好运</div>
-          <div class="wheel-label" style="transform:rotate(150deg) translateY(-100px) rotate(-150deg)">💰 发财</div>
-          <div class="wheel-label" style="transform:rotate(210deg) translateY(-100px) rotate(-210deg)">❤️ 平安</div>
-          <div class="wheel-label" style="transform:rotate(270deg) translateY(-100px) rotate(-270deg)">🎉 惊喜</div>
-          <div class="wheel-label" style="transform:rotate(330deg) translateY(-100px) rotate(-330deg)">🐉 龙年</div>
+        <div style="position:relative;display:inline-block">
+          <div id="wheel">
+            <div class="wheel-labels">
+              <div class="wheel-label" style="transform:rotate(30deg) translateY(-100px) rotate(-30deg)">🧧 大红包</div>
+              <div class="wheel-label" style="transform:rotate(90deg) translateY(-100px) rotate(-90deg)">🍀 好运</div>
+              <div class="wheel-label" style="transform:rotate(150deg) translateY(-100px) rotate(-150deg)">💰 发财</div>
+              <div class="wheel-label" style="transform:rotate(210deg) translateY(-100px) rotate(-210deg)">❤️ 平安</div>
+              <div class="wheel-label" style="transform:rotate(270deg) translateY(-100px) rotate(-270deg)">🎉 惊喜</div>
+              <div class="wheel-label" style="transform:rotate(330deg) translateY(-100px) rotate(-330deg)">🐉 龙年</div>
+            </div>
+            <div class="pointer"></div>
+          </div>
         </div>
-        <div id="prizeResult">准备开始</div>
-        <button class="btn gold" id="spinBtn">🎡 开始抽奖</button>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+          <div id="prizeResult">准备开始</div>
+          <button class="btn gold" id="spinBtn">🎡 点击转动</button>
+          <p class="hint">指针指向 12 点，转到哪格就是哪格。</p>
+        </div>
       </div>
-      <p class="hint" style="margin-top:14px">转盘 6 格，每 60° 一个；指针指向 12 点即为当前格。</p>
     </div>
   </section>
 
-  <!-- ================= 03 许愿墙 ================= -->
   <section id="wishes">
-    <div class="section-head">
-      <span class="num">03</span>
-      <h2>许愿墙</h2>
-      <p>在 2027 里许下你的愿望（仅保存在本浏览器）</p>
-    </div>
+    <div class="section-head"><span class="num">03</span><h2>许愿墙</h2><p>在 2027 里许下你的愿望（仅保存在本浏览器）</p></div>
     <div class="card">
       <div class="row" style="margin-bottom:14px">
         <input id="wishInput" type="text" placeholder="例如：希望 2027 健康顺利、学业/工作都很好…"
@@ -285,128 +216,70 @@
     </div>
   </section>
 
-  <!-- ================= 04 聊天室 ================= -->
   <section id="chat">
-    <div class="section-head">
-      <span class="num">04</span>
-      <h2>2027 聊天室</h2>
-      <p>所有人都能一起聊 · 管理员可清空/导出</p>
-    </div>
+    <div class="section-head"><span class="num">04</span><h2>2027 聊天室</h2><p>所有人可见 · 跨设备实时 · 昵称由设备自动生成，不可修改</p></div>
     <div class="chat-shell">
       <div class="chat-top">
-        <div class="chat-name">
-          <span>昵称：</span>
-          <input id="chatName" maxlength="20" placeholder="游客1234">
-        </div>
-        <button class="btn" id="adminBtn">🔑 管理员</button>
+        <div class="chat-id">你的设备昵称：<b id="myNick">—</b></div>
+        <div class="chat-status" id="connStatus">● 正在连接…</div>
       </div>
-
       <div class="chat-log" id="chatLog"></div>
-
       <div class="chat-form">
         <input id="chatInput" type="text" maxlength="200" placeholder="说说 2027 的点滴…（Enter 发送）">
         <button class="btn primary" id="sendChat">发送</button>
       </div>
-
       <div class="admin-panel" id="adminPanel">
-        <p>🔒 管理员模式 · 以下操作会影响整个聊天记录</p>
+        <p>🔒 管理员模式 · 以下操作会影响整个聊天室</p>
         <div class="row">
           <button class="btn gold" id="adminClear">🧹 清空聊天记录</button>
           <button class="btn" id="adminExport">⬇️ 导出记录 (.txt)</button>
+          <button class="btn" id="adminStats">📊 统计</button>
           <button class="btn" id="adminClose">关闭</button>
         </div>
+        <p id="adminStatsText" style="margin-top:8px;color:#ccc;font-size:12px"></p>
       </div>
-    </div>
-  </section>
-
-  <!-- ================= 05 管理员区（说明） ================= -->
-  <section id="admin">
-    <div class="section-head">
-      <span class="num">05</span>
-      <h2>管理员</h2>
-      <p>在聊天室顶部点「🔑 管理员」，输入密码即可进入管理面板</p>
-    </div>
-    <div class="admin-box">
-      <div class="ic">🛡️</div>
-      <div class="txt">
-        <h3>管理员权限</h3>
-        <p>密码后台隐藏仅用于演示，普通访客无法清空/导出聊天记录。</p>
-      </div>
-      <button class="btn gold" id="adminBtn2">进入管理员</button>
     </div>
   </section>
 </main>
 
-<footer>
-  <b>2027</b> · 由 <b class="glow">xingyu</b> 制作 · 托管于 GitHub Pages<br>
-  祝你 2027 开心顺利、万事如意 🐉
-</footer>
+<!-- 隐藏管理员入口：小角落 -->
+<button class="secret-admin" id="secretAdmin" aria-label="admin">.</button>
+
+<footer><b>2027</b> · 由 <b class="glow">xingyu</b> 制作 · 托管于 GitHub Pages<br>祝你 2027 开心顺利、万事如意 🐉</footer>
 
 <script>
 /* ================= 烟花 ================= */
-const fx=document.getElementById('fx'),fctx=fx.getContext('2d');
-let fW,fH;
-function resizeFx(){fW=fx.width=innerWidth;fH=fx.height=innerHeight}
-addEventListener('resize',resizeFx);resizeFx();
-class Particle{
-  constructor(x,y,color){this.x=x;this.y=y;this.vx=(Math.random()-.5)*11;this.vy=(Math.random()-.5)*11;this.life=1;this.color=color;this.size=Math.random()*3+2}
+const fx=document.getElementById('fx'),fctx=fx.getContext('2d');let fW,fH;
+function resizeFx(){fW=fx.width=innerWidth;fH=fx.height=innerHeight}addEventListener('resize',resizeFx);resizeFx();
+class Particle{constructor(x,y,color){this.x=x;this.y=y;this.vx=(Math.random()-.5)*11;this.vy=(Math.random()-.5)*11;this.life=1;this.color=color;this.size=Math.random()*3+2}
   update(){this.x+=this.vx;this.y+=this.vy;this.vy+=.16;this.life-=.02;this.size*=.96}
-  draw(c){c.globalAlpha=this.life;c.fillStyle=this.color;c.beginPath();c.arc(this.x,this.y,this.size,0,Math.PI*2);c.fill();c.globalAlpha=1}
-}
-let parts=[];
-const colors=['#ffd700','#ff4d94','#e63946','#00b894','#8e44ad','#00b894'];
+  draw(c){c.globalAlpha=this.life;c.fillStyle=this.color;c.beginPath();c.arc(this.x,this.y,this.size,0,Math.PI*2);c.fill();c.globalAlpha=1}}
+let parts=[];const colors=['#ffd700','#ff4d94','#e63946','#00b894','#8e44ad','#00b894'];
 function boom(x,y){for(let i=0;i<36;i++)parts.push(new Particle(x,y,colors[Math.floor(Math.random()*colors.length)]))}
 setInterval(()=>boom(Math.random()*fW,Math.random()*fH*.6),1100);
 fx.addEventListener('pointerdown',e=>boom(e.clientX,e.clientY));
-function drawFx(){fctx.clearRect(0,0,fW,fH);
-  for(let i=parts.length-1;i>=0;i--){parts[i].update();parts[i].draw(fctx);
-    if(parts[i].life<=0||parts[i].size<.2)parts.splice(i,1)}
-  requestAnimationFrame(drawFx)}
-drawFx();
+function drawFx(){fctx.clearRect(0,0,fW,fH);for(let i=parts.length-1;i>=0;i--){parts[i].update();parts[i].draw(fctx);if(parts[i].life<=0||parts[i].size<.2)parts.splice(i,1)}requestAnimationFrame(drawFx)}drawFx();
 
 /* ================= 2027 已过时间 ================= */
 const START=new Date(2027,0,1,0,0,0,0);
-const el={days:document.getElementById('elapsedDays'),hours:document.getElementById('elapsedHours'),
-  mins:document.getElementById('elapsedMins'),secs:document.getElementById('elapsedSecs'),note:document.getElementById('heroNote')};
+const el={days:document.getElementById('elapsedDays'),hours:document.getElementById('elapsedHours'),mins:document.getElementById('elapsedMins'),secs:document.getElementById('elapsedSecs'),note:document.getElementById('heroNote')};
 function pad(n,len=2){return String(n).padStart(len,'0')}
 function updateYear(){
-  const now=new Date();
-  let diff=now-START;
-  if(diff<0){diff=0;el.note.textContent='2027 尚未开始，将于 2027-01-01 00:00 开始';}
-  const d=Math.floor(diff/864e5);
-  const h=Math.floor(diff%864e5/36e5);
-  const m=Math.floor(diff%36e5/6e4);
-  const s=Math.floor(diff%6e4/1e3);
-  el.days.textContent=pad(d,3);
-  el.hours.textContent=pad(h);
-  el.mins.textContent=pad(m);
-  el.secs.textContent=pad(s);
+  const now=new Date();let diff=now-START;if(diff<0){diff=0;el.note.textContent='2027 尚未开始，将于 2027-01-01 00:00 开始';}
+  const d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);
+  el.days.textContent=pad(d,3);el.hours.textContent=pad(h);el.mins.textContent=pad(m);el.secs.textContent=pad(s);
   el.note.textContent='当前时间：'+now.toLocaleString('zh-CN')+' · 2027-01-01 00:00 起算';
 }
 updateYear();setInterval(updateYear,1000);
 
 /* ================= 祝福 ================= */
-const blessings=[
-  '2027 开篇即吉庆，身体健康、学习/工作一路顺利！',
-  '龙年里闯过的每一道坎，都是 2027 的底气，新年快乐！',
-  '2027 愿你收获更多好运，也更懂自己想要什么。',
-  '新年新气象，2027 把好运安排得满满的。',
-  '愿 2027 你的笑容常开，钱包越来越鼓。',
-  '2027 里，愿意都能实现，平安幸福伴你左右。',
-  '新春之际，祝你阖家欢乐，事事如意，年年有今日！',
-  '2027 加油：你比想象中更强，未来属于你。'
-];
+const blessings=['2027 开篇即吉庆，身体健康、学习/工作一路顺利！','龙年里闯过的每一道坎，都是 2027 的底气，新年快乐！',
+  '2027 愿你收获更多好运，也更懂自己想要什么。','新年新气象，2027 把好运安排得满满的。',
+  '愿 2027 你的笑容常开，钱包越来越鼓。','2027 里，愿意都能实现，平安幸福伴你左右。',
+  '新春之际，祝你阖家欢乐，事事如意，年年有今日！','2027 加油：你比想象中更强，未来属于你。'];
 const blessingText=document.getElementById('blessingText');
-function genBlessing(){
-  blessingText.textContent=blessings[Math.floor(Math.random()*blessings.length)];
-  beep(600,'sine',.12);
-}
-function copyBlessing(){
-  navigator.clipboard.writeText(blessingText.textContent).then(()=>{
-    const b=document.getElementById('copyBlessing');
-    b.textContent='✅ 已复制';setTimeout(()=>b.textContent='📋 复制',1200);
-  }).catch(()=>{});
-}
+function genBlessing(){blessingText.textContent=blessings[Math.floor(Math.random()*blessings.length)];beep(600,'sine',.12)}
+function copyBlessing(){navigator.clipboard.writeText(blessingText.textContent).then(()=>{const b=document.getElementById('copyBlessing');b.textContent='✅ 已复制';setTimeout(()=>b.textContent='📋 复制',1200)}).catch(()=>{})}
 document.getElementById('genBlessing').addEventListener('click',genBlessing);
 document.getElementById('copyBlessing').addEventListener('click',copyBlessing);
 document.getElementById('scrollBlessing').addEventListener('click',()=>document.getElementById('blessing').scrollIntoView({behavior:'smooth'}));
@@ -416,12 +289,10 @@ genBlessing();
 const prizes=['🧧 大红包','🍀 好运','💰 发财','❤️ 平安','🎉 惊喜','🐉 龙年'];
 const wheel=document.getElementById('wheel'),prizeResult=document.getElementById('prizeResult'),spinBtn=document.getElementById('spinBtn');
 let spinning=false,currentDeg=0;
-// 指针在 12 点（0°）；conic-gradient 从 -30° 起，0° 正好在第 0 格中间
 function prizeIndex(deg){return Math.floor((((deg+30)%360)+360)%360/60)%6}
 spinBtn.addEventListener('click',()=>{
   if(spinning)return;spinning=true;
-  prizeResult.textContent='正在旋转…';
-  beep(300,'triangle',.12);
+  prizeResult.textContent='正在旋转…';beep(300,'triangle',.12);
   const pick=Math.floor(Math.random()*6);
   const spins=4+Math.floor(Math.random()*3);
   let delta=((pick*60+30)-(currentDeg%360)+360)%360;
@@ -434,185 +305,155 @@ spinBtn.addEventListener('click',()=>{
     const idx=prizeIndex(total);
     prizeResult.textContent='恭喜抽中：'+prizes[idx];
     beep(880,'square',.22);setTimeout(()=>beep(1100,'square',.28),180);setTimeout(()=>beep(1320,'square',.35),380);
-    wheel.classList.remove('spinning');
-    spinning=false;
-  },4300);
+    wheel.classList.remove('spinning');spinning=false;
+  },4500);
 });
 
 /* ================= 许愿墙 ================= */
 const wishInput=document.getElementById('wishInput'),wishList=document.getElementById('wishList');
 function renderWishes(){
-  const raw=localStorage.getItem('wishes2027');
-  const list=raw?JSON.parse(raw):[];
+  const raw=localStorage.getItem('wishes2027');const list=raw?JSON.parse(raw):[];
   wishList.innerHTML='';
   if(!list.length){wishList.innerHTML='<div class="empty">还没有愿望，第一个许愿者就是你 👑</div>';return}
-  list.slice().reverse().forEach(w=>{
-    const div=document.createElement('div');div.className='wish-item';
-    div.textContent='🌟 '+w.text;
-    const t=document.createElement('time');t.textContent=new Date(w.time).toLocaleString('zh-CN');
-    div.appendChild(t);wishList.appendChild(div);
-  });
+  list.slice().reverse().forEach(w=>{const div=document.createElement('div');div.className='wish-item';
+    div.textContent='🌟 '+w.text;const t=document.createElement('time');t.textContent=new Date(w.time).toLocaleString('zh-CN');
+    div.appendChild(t);wishList.appendChild(div)});
 }
-function addWish(){
-  const v=wishInput.value.trim();
-  if(!v)return;
-  const list=JSON.parse(localStorage.getItem('wishes2027')||'[]');
-  list.push({text:v,time:Date.now()});
-  localStorage.setItem('wishes2027',JSON.stringify(list));
-  wishInput.value='';renderWishes();beep(700,'sine',.1);
-}
+function addWish(){const v=wishInput.value.trim();if(!v)return;
+  const list=JSON.parse(localStorage.getItem('wishes2027')||'[]');list.push({text:v,time:Date.now()});
+  localStorage.setItem('wishes2027',JSON.stringify(list));wishInput.value='';renderWishes();beep(700,'sine',.1)}
 document.getElementById('addWish').addEventListener('click',addWish);
 wishInput.addEventListener('keydown',e=>{if(e.key==='Enter')addWish()});
 renderWishes();
 
-/* ================= 聊天室 ================= */
-const chatLog=document.getElementById('chatLog'),chatInput=document.getElementById('chatInput'),chatName=document.getElementById('chatName');
-const LS_CHAT='chat2027.messages',LS_NAME='chat2027.name';
-const NAME_COLORS=['#ffd700','#ff4d94','#00b894','#8e44ad','#4fc3f7','#ffb74d'];
-function colorFor(name){let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;return NAME_COLORS[h%NAME_COLORS.length]}
-chatName.value=localStorage.getItem(LS_NAME)||'';
-chatName.addEventListener('change',()=>localStorage.setItem(LS_NAME,chatName.value.trim()||'游客'));
-
-function myName(){return chatName.value.trim()||localStorage.getItem(LS_NAME)||'游客'}
-function saveChat(){localStorage.setItem(LS_CHAT,JSON.stringify(chatMessages))}
-let chatMessages=[];
-try{chatMessages=JSON.parse(localStorage.getItem(LS_CHAT)||'[]')}catch(e){chatMessages=[]}
-
-function addMessage(text,name,sys){
-  const msg={id:Date.now()+Math.random(),name:name||myName(),text:text,time:Date.now(),sys:!!sys};
-  chatMessages.push(msg);
-  if(chatMessages.length>200)chatMessages=chatMessages.slice(-200);
-  saveChat();
-  renderMessage(msg);
-  if(typeof bc!=='undefined')bc.postMessage({type:'msg',msg:msg});
+/* ================= 设备指纹（生成唯一昵称） ================= */
+function deviceFingerprint(){
+  const parts=[];
+  try{parts.push(navigator.userAgent);parts.push(navigator.language);parts.push(screen.width+'x'+screen.height);
+    parts.push(screen.colorDepth);parts.push(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    const c=document.createElement('canvas');const ctx=c.getContext('2d');
+    ctx.textBaseline='top';ctx.font='14px Arial';ctx.fillText('fingerprint',2,2);
+    parts.push(c.toDataURL());}catch(e){}
+  let h=0x811c9dc5;
+  const str=parts.join('|');
+  for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}
+  return '游客'+h.toString(16).slice(0,6).toUpperCase();
 }
+const myNick=deviceFingerprint();
+document.getElementById('myNick').textContent=myNick;
+
+/* ================= 聊天室（WebSocket 公网中继） ================= */
+const chatLog=document.getElementById('chatLog'),chatInput=document.getElementById('chatInput');
+const connStatus=document.getElementById('connStatus');
+let ws=null,reconnectTimer=null;
+let chatMessages=[];
+
 function renderMessage(msg){
   const div=document.createElement('div');
-  if(msg.sys){div.className='msg sys';div.textContent=msg.text;chatLog.appendChild(div);
-    chatLog.scrollTop=chatLog.scrollHeight;return}
-  const me=msg.name===myName();
+  if(msg.sys){div.className='msg sys';div.textContent=msg.text;chatLog.appendChild(div);chatLog.scrollTop=chatLog.scrollHeight;return}
+  const me=msg.name===myNick;
   div.className='msg'+(me?' me':'');
   const who=document.createElement('span');who.className='who';
   who.textContent=msg.name+' · '+new Date(msg.time).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'});
   if(!me)who.style.color=colorFor(msg.name);
-  div.appendChild(who);
-  div.appendChild(document.createTextNode(msg.text));
-  chatLog.appendChild(div);
-  chatLog.scrollTop=chatLog.scrollHeight;
+  div.appendChild(who);div.appendChild(document.createTextNode(msg.text));
+  chatLog.appendChild(div);chatLog.scrollTop=chatLog.scrollHeight;
 }
-function renderAll(){chatLog.innerHTML='';chatMessages.forEach(renderMessage)}
-chatMessages.forEach(renderMessage);
+function colorFor(name){const cs=['#ffd700','#ff4d94','#00b894','#8e44ad','#4fc3f7','#ffb74d'];let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;return cs[h%cs.length]}
 
-/* 同聊天：同浏览器不同标签通过 BroadcastChannel；跨设备需服务器（见说明） */
-let bc=null;
-if('BroadcastChannel' in window){
-  bc=new BroadcastChannel('chat2027');
-  bc.onmessage=e=>{
-    const d=e.data;
-    if(d.type==='msg'){if(!chatMessages.some(m=>m.id===d.msg.id)){chatMessages.push(d.msg);
-      if(chatMessages.length>200)chatMessages=chatMessages.slice(-200);saveChat();renderMessage(d.msg)}}
-    if(d.type==='clear'){chatMessages=[];saveChat();renderAll()}
-  }
+function connectWS(){
+  try{
+    // 公共 WebSocket 中继（piesocket 免费公共频道）
+    ws=new WebSocket('wss://demo.piesocket.com/v3/1?api_key=oCdCMcMPQoDyuiCjYQj62p3CLk6Rf3fj&notify_self=1');
+    ws.onopen=()=>{connStatus.textContent='● 已连接';connStatus.className='chat-status';ws.send(JSON.stringify({type:'join',name:myNick,time:Date.now()}))};
+    ws.onmessage=e=>{
+      try{
+        const d=JSON.parse(e.data);
+        if(d.type==='msg'){if(!chatMessages.some(m=>m.id===d.id)){chatMessages.push(d);renderMessage(d);if(chatMessages.length>300)chatMessages=chatMessages.slice(-300)}}
+        if(d.type==='sys'){renderMessage({sys:true,text:d.text,time:Date.now()})}
+        if(d.type==='clear'){chatMessages=[];chatLog.innerHTML='';renderMessage({sys:true,text:'聊天记录已被管理员清空',time:Date.now()})}
+      }catch(err){}
+    };
+    ws.onclose=()=>{connStatus.textContent='● 已断开，重连中…';connStatus.className='chat-status off';
+      clearTimeout(reconnectTimer);reconnectTimer=setTimeout(connectWS,3000)};
+    ws.onerror=()=>{connStatus.textContent='● 连接错误';connStatus.className='chat-status off'};
+  }catch(err){connStatus.textContent='● 连接失败';connStatus.className='chat-status off'}
 }
-window.addEventListener('storage',e=>{
-  if(e.key===LS_CHAT){try{chatMessages=JSON.parse(e.newValue||'[]')}catch(err){chatMessages=[]};renderAll()}
-});
+connectWS();
 
 function sendChat(){
-  const text=chatInput.value.trim();
-  if(!text)return;
-  addMessage(text);
+  const text=chatInput.value.trim();if(!text)return;
+  const msg={id:Date.now()+'-'+Math.random(),name:myNick,text:text,time:Date.now(),sys:false};
+  chatMessages.push(msg);renderMessage(msg);
+  if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:'msg',...msg}));
   chatInput.value='';
 }
 document.getElementById('sendChat').addEventListener('click',sendChat);
 chatInput.addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});
 
-/* ================= 管理员 ================= */
-const adminPanel=document.getElementById('adminPanel'),adminBtn=document.getElementById('adminBtn'),adminBtn2=document.getElementById('adminBtn2');
+/* ================= 管理员（隐藏入口） ================= */
+const adminPanel=document.getElementById('adminPanel');
 const ADMIN_PASSWORD='xingyunb2016';
-function isAdmin(){return adminPanel.classList.contains('show')}
+let isAdmin=false;
 function askAdmin(){
-  if(isAdmin()){adminPanel.classList.toggle('show');return}
+  if(isAdmin){adminPanel.classList.toggle('show');return}
   const pw=prompt('请输入管理员密码：');
   if(pw===null)return;
-  if(pw===ADMIN_PASSWORD){adminPanel.classList.add('show');
-    addMessage('管理员已登录（来自 '+location.host+'）','系统',true);
-  }else{
-    alert('密码错误');
-    addMessage('有人尝试登录管理员','系统',true);
-  }
+  if(pw===ADMIN_PASSWORD){
+    isAdmin=true;adminPanel.classList.add('show');
+    if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:'sys',text:'管理员 '+myNick+' 已上线',time:Date.now()}));
+  }else{alert('密码错误')}
 }
-adminBtn.addEventListener('click',askAdmin);
-adminBtn2.addEventListener('click',askAdmin);
+document.getElementById('secretAdmin').addEventListener('click',askAdmin);
 document.getElementById('adminClose').addEventListener('click',()=>adminPanel.classList.remove('show'));
 document.getElementById('adminClear').addEventListener('click',()=>{
   if(!confirm('确定清空全部聊天记录？'))return;
-  chatMessages=[];saveChat();renderAll();
-  addMessage('聊天记录已被管理员清空','系统',true);
+  chatMessages=[];chatLog.innerHTML='';
+  if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:'clear'}));
+  renderMessage({sys:true,text:'聊天记录已被管理员清空',time:Date.now()});
 });
 document.getElementById('adminExport').addEventListener('click',()=>{
   const lines=['2027 聊天记录导出','导出时间：'+new Date().toLocaleString('zh-CN'),'----------------'];
   chatMessages.forEach(m=>lines.push('['+new Date(m.time).toLocaleString('zh-CN')+'] '+(m.sys?'【系统】':'')+m.name+': '+m.text));
   const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='2027-chat-'+new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')+'.txt';
   a.click();URL.revokeObjectURL(a.href);
+});
+document.getElementById('adminStats').addEventListener('click',()=>{
+  const users=new Set(chatMessages.map(m=>m.name));
+  document.getElementById('adminStatsText').textContent='消息数：'+chatMessages.length+' · 参与用户：'+users.size+'（'+[...users].join('、')+'）';
 });
 
 /* ================= 音乐 / 全屏 / 红包雨 ================= */
 const bgMusic=document.getElementById('bgMusic'),musicBtn=document.getElementById('musicBtn'),musicBtn2=document.getElementById('musicBtn2');
 let musicOn=false;
 function syncMusicBtn(){const t=musicOn?'🔇 静音':'🎵 音乐';musicBtn.textContent=t;musicBtn2.textContent=musicOn?'🔇 音乐已播放':'🎵 播放背景音乐'}
-async function toggleMusic(){
-  try{
-    if(bgMusic.paused){await bgMusic.play();musicOn=true}
-    else{bgMusic.pause();musicOn=false}
-  }catch(err){musicOn=false;alert('浏览器阻止了自动播放：请再次点击音乐按钮。')}
-  syncMusicBtn();
-}
-musicBtn.addEventListener('click',toggleMusic);
-musicBtn2.addEventListener('click',toggleMusic);
-bgMusic.addEventListener('pause',()=>{if(!musicOn)return;musicOn=false;syncMusicBtn()});
-syncMusicBtn();
+async function toggleMusic(){try{if(bgMusic.paused){await bgMusic.play();musicOn=true}else{bgMusic.pause();musicOn=false}}catch(err){musicOn=false;alert('浏览器阻止了自动播放：请再次点击音乐按钮。')}syncMusicBtn()}
+musicBtn.addEventListener('click',toggleMusic);musicBtn2.addEventListener('click',toggleMusic);
+bgMusic.addEventListener('pause',()=>{if(!musicOn)return;musicOn=false;syncMusicBtn()});syncMusicBtn();
 
 document.getElementById('fullscreenBtn').addEventListener('click',()=>{
   if(document.fullscreenElement)document.exitFullscreen();
   else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
 });
 
-/* 红包雨 */
 const rp=document.createElement('canvas');rp.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1';
-document.body.appendChild(rp);const rctx=rp.getContext('2d');
-let rW,rH;
-function resizeRp(){rW=rp.width=innerWidth;rH=rp.height=innerHeight}
-addEventListener('resize',resizeRp);resizeRp();
-class Packet{
-  constructor(){this.x=Math.random()*rW;this.y=Math.random()*-rH;this.vy=Math.random()*3+2;this.w=Math.random()*14+14;this.h=this.w*.74;this.color=['#e63946','#ffd700','#ff4d94'][Math.floor(Math.random()*3)]}
+document.body.appendChild(rp);const rctx=rp.getContext('2d');let rW,rH;
+function resizeRp(){rW=rp.width=innerWidth;rH=rp.height=innerHeight}addEventListener('resize',resizeRp);resizeRp();
+class Packet{constructor(){this.x=Math.random()*rW;this.y=Math.random()*-rH;this.vy=Math.random()*3+2;this.w=Math.random()*14+14;this.h=this.w*.74;this.color=['#e63946','#ffd700','#ff4d94'][Math.floor(Math.random()*3)]}
   update(){this.y+=this.vy;if(this.y>rH){this.y=-30;this.x=Math.random()*rW}}
-  draw(c){c.fillStyle=this.color;c.fillRect(this.x,this.y,this.w,this.h);c.fillStyle='#fff';c.font=this.w*.6+'px sans-serif';c.fillText('🧧',this.x+3,this.y+this.h*.78)}
-}
+  draw(c){c.fillStyle=this.color;c.fillRect(this.x,this.y,this.w,this.h);c.fillStyle='#fff';c.font=this.w*.6+'px sans-serif';c.fillText('🧧',this.x+3,this.y+this.h*.78)}}
 let packets=[];
 function burstRain(n=40){for(let i=0;i<n;i++)packets.push(new Packet())}
-function drawRp(){rctx.clearRect(0,0,rW,rH);packets.forEach(p=>{p.update();p.draw(rctx)});requestAnimationFrame(drawRp)}
-drawRp();
+function drawRp(){rctx.clearRect(0,0,rW,rH);packets.forEach(p=>{p.update();p.draw(rctx)});requestAnimationFrame(drawRp)}drawRp();
 document.getElementById('rainBtn').addEventListener('click',()=>burstRain(50));
 
-/* 简单提示音（用于交互反馈） */
-const AC=window.AudioContext||window.webkitAudioContext;
-let ac=null;
-function beep(freq,type='sine',dur=.12){
-  try{
-    if(!ac)ac=new AC();
-    if(ac.state==='suspended')ac.resume();
-    const o=ac.createOscillator(),g=ac.createGain();
-    o.type=type;o.frequency.value=freq;
-    g.gain.setValueAtTime(.06,ac.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
-    o.connect(g);g.connect(ac.destination);
-    o.start();o.stop(ac.currentTime+dur+.05);
-  }catch(e){}
-}
+const AC=window.AudioContext||window.webkitAudioContext;let ac=null;
+function beep(freq,type='sine',dur=.12){try{if(!ac)ac=new AC();if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+dur);
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur+.05)}catch(e){}}
 </script>
 </body>
 </html>
