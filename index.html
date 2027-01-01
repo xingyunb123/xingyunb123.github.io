@@ -243,9 +243,9 @@
 </main>
 
 <!-- 隐藏管理员入口：小角落 -->
-<button class="secret-admin" id="secretAdmin" aria-label="admin">.</button>
+<button class="secret-admin" id="secretAdmin" aria-label="admin" title="管理员入口">···</button>
 
-<footer><b>2027</b> · 由 <b class="glow">xingyu</b> 制作 · 托管于 GitHub Pages<br>祝你 2027 开心顺利、万事如意 🐉</footer>
+<footer><b>2027</b> · 由 <b class="glow">xingyu</b> 制作 · 托管于 GitHub Pages<br>祝你 2027 开心顺利、万事如意 🐉<br><span style="opacity:.5;font-size:11px">管理员入口在页面右下角小按钮</span></footer>
 
 <script>
 /* ================= 烟花 ================= */
@@ -361,31 +361,38 @@ function renderMessage(msg){
 }
 function colorFor(name){const cs=['#ffd700','#ff4d94','#00b894','#8e44ad','#4fc3f7','#ffb74d'];let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;return cs[h%cs.length]}
 
-function connectWS(){
-  try{
-    // 公共 WebSocket 中继（piesocket 免费公共频道）
-    ws=new WebSocket('wss://demo.piesocket.com/v3/1?api_key=oCdCMcMPQoDyuiCjYQj62p3CLk6Rf3fj&notify_self=1');
-    ws.onopen=()=>{connStatus.textContent='● 已连接';connStatus.className='chat-status';ws.send(JSON.stringify({type:'join',name:myNick,time:Date.now()}))};
-    ws.onmessage=e=>{
-      try{
-        const d=JSON.parse(e.data);
-        if(d.type==='msg'){if(!chatMessages.some(m=>m.id===d.id)){chatMessages.push(d);renderMessage(d);if(chatMessages.length>300)chatMessages=chatMessages.slice(-300)}}
-        if(d.type==='sys'){renderMessage({sys:true,text:d.text,time:Date.now()})}
-        if(d.type==='clear'){chatMessages=[];chatLog.innerHTML='';renderMessage({sys:true,text:'聊天记录已被管理员清空',time:Date.now()})}
-      }catch(err){}
-    };
-    ws.onclose=()=>{connStatus.textContent='● 已断开，重连中…';connStatus.className='chat-status off';
-      clearTimeout(reconnectTimer);reconnectTimer=setTimeout(connectWS,3000)};
-    ws.onerror=()=>{connStatus.textContent='● 连接错误';connStatus.className='chat-status off'};
-  }catch(err){connStatus.textContent='● 连接失败';connStatus.className='chat-status off'}
+// ===== MQTT over WebSocket（EMQX 公共 broker，稳定、跨设备） =====
+const MQTT_SCRIPT='https://unpkg.com/mqtt@5.3.4/dist/mqtt.min.js';
+function loadMqtt(cb){if(window.mqtt){cb();return}
+  const sc=document.createElement('script');sc.src=MQTT_SCRIPT;sc.onload=cb;sc.onerror=()=>{connStatus.textContent='● 脚本加载失败';connStatus.className='chat-status off'};document.head.appendChild(sc)}
+let mqttClient=null;
+function connectChat(){
+  loadMqtt(()=>{
+    try{
+      mqttClient=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'xingyu2027-'+Math.random().toString(36).slice(2,10),clean:true,keepalive:60,reconnectPeriod:3000});
+      mqttClient.on('connect',()=>{connStatus.textContent='● 已连接';connStatus.className='chat-status';
+        mqttClient.subscribe('xingyu2027/chat',{qos:0},()=>{mqttClient.publish('xingyu2027/chat',JSON.stringify({type:'sys',text:myNick+' 已上线',time:Date.now()}),{qos:0})})});
+      mqttClient.on('message',(topic,payload)=>{
+        try{
+          const d=JSON.parse(payload.toString());
+          if(d.type==='msg'){if(!chatMessages.some(m=>m.id===d.id)){chatMessages.push(d);renderMessage(d);if(chatMessages.length>300)chatMessages=chatMessages.slice(-300)}}
+          if(d.type==='sys'){renderMessage({sys:true,text:d.text,time:Date.now()})}
+          if(d.type==='clear'){chatMessages=[];chatLog.innerHTML='';renderMessage({sys:true,text:'聊天记录已被管理员清空',time:Date.now()})}
+        }catch(e){}
+      });
+      mqttClient.on('reconnect',()=>{connStatus.textContent='● 重连中…';connStatus.className='chat-status off'});
+      mqttClient.on('close',()=>{connStatus.textContent='● 已断开';connStatus.className='chat-status off'});
+      mqttClient.on('error',()=>{connStatus.textContent='● 连接错误';connStatus.className='chat-status off'});
+    }catch(e){connStatus.textContent='● 连接失败';connStatus.className='chat-status off'}
+  });
 }
-connectWS();
+connectChat();
 
 function sendChat(){
   const text=chatInput.value.trim();if(!text)return;
   const msg={id:Date.now()+'-'+Math.random(),name:myNick,text:text,time:Date.now(),sys:false};
   chatMessages.push(msg);renderMessage(msg);
-  if(ws&&ws.readyState===1)ws.send(JSON.stringify({type:'msg',...msg}));
+  if(mqttClient&&mqttClient.connected)mqttClient.publish('xingyu2027/chat',JSON.stringify({type:'msg',...msg}),{qos:0});
   chatInput.value='';
 }
 document.getElementById('sendChat').addEventListener('click',sendChat);
