@@ -76,17 +76,23 @@
     border-left:3px solid var(--gold); animation:wishIn .4s ease; }
   @keyframes wishIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
   /* wheel */
-  #wheel{ width:220px; height:220px; border-radius:50%; border:6px solid rgba(255,255,255,0.2);
-    margin:0 auto 16px; position:relative; overflow:hidden; box-shadow:0 0 40px rgba(255,215,0,0.2); transition:transform .6s cubic-bezier(.2,1,.3,1); }
-  .seg{ position:absolute; top:0; left:50%; width:50%; height:50%; transform-origin:left bottom; }
+  #wheel{ width:240px; height:240px; border-radius:50%; border:8px solid #ffd700;
+    margin:0 auto 18px; position:relative; overflow:hidden; box-shadow:0 0 40px rgba(255,215,0,0.35), 0 0 0 8px rgba(255,215,0,0.12);
+    transition:transform 0s cubic-bezier(.2,1,.3,1); }
+  #wheel::after{ content:""; position:absolute; top:50%; left:50%; width:26px; height:26px; transform:translate(-50%,-50%);
+    background:radial-gradient(circle at 35% 30%,#fff6c2,#ffd700,#b8860b); border-radius:50%; z-index:5;
+    box-shadow:0 2px 8px rgba(0,0,0,.5); pointer-events:none; }
+  #wheel::before{ content:""; position:absolute; top:-6px; left:50%; width:16px; height:16px; transform:translateX(-50%);
+    background:var(--gold); clip-path:polygon(0 100%,50% 0,100% 100%); z-index:6; }
+  #wheel.spinning{ transition:transform 4s cubic-bezier(.1,.6,.2,1); }
   .seg:nth-child(1){ transform:rotate(0deg); background:#ff4d94; }
   .seg:nth-child(2){ transform:rotate(60deg); background:#e63946; }
   .seg:nth-child(3){ transform:rotate(120deg); background:#ffd700; }
   .seg:nth-child(4){ transform:rotate(180deg); background:#8e44ad; }
   .seg:nth-child(5){ transform:rotate(240deg); background:#00b894; }
   .seg:nth-child(6){ transform:rotate(300deg); background:#f39c12; }
-  .seg .label{ position:absolute; top:50%; left:50%; width:100%; text-align:center; font-size:13px; font-weight:700;
-    transform:translate(-50%,-50%) rotate(30deg) translateX(70px); white-space:nowrap; color:#fff; text-shadow:0 1px 2px #000; }
+  .seg .label{ position:absolute; top:50%; left:50%; width:100%; text-align:center; font-size:14px; font-weight:700; color:#fff;
+    transform:translate(-50%,-50%) rotate(30deg) translateX(90px); white-space:nowrap; text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.8); }
   #prizeResult{ font-size:16px; color:var(--gold); margin-top:10px; min-height:22px; font-weight:700; }
   /* rain button */
   #rainBtn{ position:fixed; right:20px; bottom:110px; z-index:20; background:linear-gradient(135deg,#ffd700,#f39c12); color:#333; font-weight:700; padding:12px 18px; box-shadow:0 4px 20px rgba(243,156,18,0.4); }
@@ -106,7 +112,8 @@
   @media(max-width:640px){
     .cd .num{ font-size:32px; }
     #wheel{ width:180px; height:180px; margin:0 auto 12px; }
-    .seg .label{ font-size:11px; transform:translate(-50%,-50%) rotate(30deg) translateX(55px); }
+    #wheel{ width:200px; height:200px; }
+    .seg .label{ font-size:12px; transform:translate(-50%,-50%) rotate(30deg) translateX(75px); }
     #rainBtn{ bottom:90px; right:12px; padding:10px 14px; font-size:12px; }
   }
 </style>
@@ -163,6 +170,7 @@
         <div class="seg"><div class="label">🐉 龙年</div></div>
       </div>
       <button class="primary winning" id="spinBtn">开始抽奖</button>
+      <p style="font-size:12px;color:#aaa;margin-top:6px;">指针指向顶部，转到时自动判定</p>
       <div id="prizeResult"></div>
     </div>
   </section>
@@ -279,12 +287,47 @@ function beep(freq,type='square',dur=0.1){
   g.gain.setValueAtTime(0.1,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
   o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+dur);
 }
-let musicOn=false;
+let musicOn=false, musicTimer=null, musicNodes=[];
+const scale=[261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,783.99]; // C major arpeggio
+function playNote(freq,dur=0.25,vol=0.06,type='triangle'){
+  if(!audioCtx) return;
+  const o=audioCtx.createOscillator(); const g=audioCtx.createGain();
+  o.type=type; o.frequency.value=freq;
+  g.gain.setValueAtTime(0,audioCtx.currentTime);
+  g.gain.linearRampToValueAtTime(vol,audioCtx.currentTime+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
+  o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+dur+0.05);
+}
+function melodyStep(i){
+  // 简单欢快的循环旋律（类似"Everywhere We Go"风格的原创口哦）
+  const seq=[0,4,7,12,7,4,0,5, 0,4,7,12,10,7,4,2];
+  const step=seq[i%seq.length];
+  const base=scale[step%scale.length];
+  playNote(base,0.35,0.05,'triangle');
+  playNote(base*2,0.2,0.025,'sine');
+}
+function startMusic(){
+  ensureAudio();
+  let i=0;
+  const loop=()=>{
+    if(!musicOn) return;
+    melodyStep(i);
+    i++;
+    musicTimer=setTimeout(loop,170);
+  };
+  loop();
+}
+function stopMusic(){
+  clearTimeout(musicTimer);
+  musicTimer=null;
+}
 document.getElementById('musicBtn').addEventListener('click',()=>{
+  ensureAudio();
+  if(audioCtx.state==='suspended') audioCtx.resume();
   musicOn=!musicOn;
   document.getElementById('musicBtn').textContent=musicOn?'🔇 静音':'🎵 音乐';
-  if(musicOn){ beep(520); setTimeout(()=>beep(650),200); setTimeout(()=>beep(780),400); }
-  else beep(300,'sawtooth',0.2);
+  if(musicOn){ startMusic(); beep(520,'sine',0.2); }
+  else { stopMusic(); beep(300,'sawtooth',0.2); }
 });
 
 /* ========== 祝福生成器 ========== */
@@ -332,21 +375,40 @@ let rotating=false;
 const wheel=document.getElementById('wheel');
 const spinBtn=document.getElementById('spinBtn');
 const prizeResult=document.getElementById('prizeResult');
+/* 转盘：6 片，分界线在顶部；转到时刻 0°=上方第一片，顺时针每 60° 换一片 */
+function wheelIndex(deg){
+  const norm=((deg%360)+360)%360;
+  // 指针指向顶部 12 点：当前片内角从 -30° 到 30° 属于片0（0°方向）
+  const a=((norm+30)%360+360)%360; // 0..360 偏移
+  return Math.floor(a/60)%6;
+}
+let currentDeg=0;
 spinBtn.addEventListener('click',()=>{
   if(rotating) return;
   rotating=true;
-  prizeResult.textContent='';
-  const base=360*5; // 至少转5圈
-  const extra=Math.floor(Math.random()*360);
-  const total=base+extra;
-  const idx=(6 - Math.floor(((extra%360)/360)*6))%6; // 粗略对应
+  prizeResult.textContent='正在旋转...';
+  beep(300,'triangle',0.1);
+  const spins=4+Math.floor(Math.random()*3);
+  const total=currentDeg+spins*360+Math.floor(Math.random()*60)-30;
+  wheel.classList.add('spinning');
   wheel.style.transform=`rotate(${total}deg)`;
+  const pick=Math.floor(Math.random()*6);
+  // 计算让 pick 片指针对准的总旋转角度（相对当前）
+  const targetTotal=currentDeg+spins*360+((pick*60+30-total%360)+360)%360;
+  // 重新算出一个总角：以 pick 片为准，确保转完后指针在该片中间
+  let delta=((pick*60+30-total%360)+360)%360;
+  if(delta<120) delta+=360;
+  const finalTotal=currentDeg+spins*360+delta;
+  wheel.style.transform=`rotate(${finalTotal}deg)`;
   setTimeout(()=>{
+    currentDeg=finalTotal;
+    const idx=wheelIndex(currentDeg);
     prizeResult.textContent='恭喜抽中：'+prizes[idx];
     prizeResult.style.color='var(--gold)';
-    beep(800,'square',0.2); setTimeout(()=>beep(1000,'square',0.3),150);
+    beep(880,'square',0.25); setTimeout(()=>beep(1100,'square',0.35),180); setTimeout(()=>beep(1320,'square',0.4),380);
+    wheel.classList.remove('spinning');
     rotating=false;
-  },3600);
+  },4000);
 });
 
 /* ========== 全屏 ========== */
