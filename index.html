@@ -123,6 +123,8 @@
 <canvas id="fireworks"></canvas>
 <canvas id="redpackets"></canvas>
 
+<audio id="bgMusic" src="everywhere-we-go.mp3" loop preload="auto"></audio>
+
 <header>
   <h1>新年快乐 <span>2027</span></h1>
   <div class="controls">
@@ -287,48 +289,33 @@ function beep(freq,type='square',dur=0.1){
   g.gain.setValueAtTime(0.1,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+dur);
   o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+dur);
 }
-let musicOn=false, musicTimer=null, musicNodes=[];
-const scale=[261.63,293.66,329.63,392.00,440.00,523.25,587.33,659.25,783.99]; // C major arpeggio
-function playNote(freq,dur=0.25,vol=0.06,type='triangle'){
-  if(!audioCtx) return;
-  const o=audioCtx.createOscillator(); const g=audioCtx.createGain();
-  o.type=type; o.frequency.value=freq;
-  g.gain.setValueAtTime(0,audioCtx.currentTime);
-  g.gain.linearRampToValueAtTime(vol,audioCtx.currentTime+0.02);
-  g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+dur);
-  o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+dur+0.05);
-}
-function melodyStep(i){
-  // 简单欢快的循环旋律（类似"Everywhere We Go"风格的原创口哦）
-  const seq=[0,4,7,12,7,4,0,5, 0,4,7,12,10,7,4,2];
-  const step=seq[i%seq.length];
-  const base=scale[step%scale.length];
-  playNote(base,0.35,0.05,'triangle');
-  playNote(base*2,0.2,0.025,'sine');
-}
-function startMusic(){
-  ensureAudio();
-  let i=0;
-  const loop=()=>{
-    if(!musicOn) return;
-    melodyStep(i);
-    i++;
-    musicTimer=setTimeout(loop,170);
-  };
-  loop();
-}
-function stopMusic(){
-  clearTimeout(musicTimer);
-  musicTimer=null;
-}
-document.getElementById('musicBtn').addEventListener('click',()=>{
+let musicOn=false;
+const bgMusic=document.getElementById('bgMusic');
+function toggleMusic(){
   ensureAudio();
   if(audioCtx.state==='suspended') audioCtx.resume();
   musicOn=!musicOn;
   document.getElementById('musicBtn').textContent=musicOn?'🔇 静音':'🎵 音乐';
-  if(musicOn){ startMusic(); beep(520,'sine',0.2); }
-  else { stopMusic(); beep(300,'sawtooth',0.2); }
+  if(musicOn){
+    bgMusic.play().catch(()=>{
+      // 自动播放被浏览器阻止时提示
+      musicOn=false;
+      document.getElementById('musicBtn').textContent='🎵 音乐';
+    });
+    beep(520,'sine',0.2);
+  } else {
+    bgMusic.pause();
+    beep(300,'sawtooth',0.2);
+  }
+}
+document.getElementById('musicBtn').addEventListener('click',toggleMusic);
+// 页面可见时若已开启则恢复播放（上次未暂停）
+document.addEventListener('visibilitychange',()=>{
+  if(!musicOn) return;
+  if(document.visibilityState==='visible') bgMusic.play().catch(()=>{});
 });
+// 播放结束/错误时按钮状态回弹
+bgMusic.addEventListener('pause',()=>{ if(musicOn&&!bgMusic.ended){ /* keep icon */ } });
 
 /* ========== 祝福生成器 ========== */
 const blessings=[
